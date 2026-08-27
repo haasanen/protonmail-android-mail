@@ -45,4 +45,6 @@
     <string name="launcher_alert_duplicate_account_description">The user is already signed in</string>
     <string name="home_content_search_error_snackbar">Email content search couldn\'t be prepared.</string>
     <string name="home_content_search_error_snackbar_action">Review</string>
+    <string name="mail_sync_notification_channel_name" translatable="false">Mail sync</string>
+    <string name="mail_sync_notification_text" translatable="false">Checking for new mail</string>
 </resources>
