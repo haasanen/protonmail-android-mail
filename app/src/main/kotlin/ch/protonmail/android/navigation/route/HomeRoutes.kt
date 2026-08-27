@@ -68,7 +68,9 @@ import ch.protonmail.android.mailmailbox.presentation.mailbox.MailboxScreen
 import ch.protonmail.android.mailmessage.domain.model.MessageId
 import ch.protonmail.android.mailsettings.domain.model.ToolbarType
 import ch.protonmail.android.mailsettings.presentation.appsettings.AppSettingsScreen
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import ch.protonmail.android.mailsettings.presentation.settings.MainSettingsScreen
+import ch.protonmail.android.mailsettings.presentation.settings.SettingsViewModel
 import ch.protonmail.android.mailtelemetry.domain.model.UpsellEntryPoint
 import ch.protonmail.android.mailupselling.domain.model.UpsellingEntryPoint
 import ch.protonmail.android.mailupselling.presentation.model.UpsellingVisibility
@@ -300,7 +302,9 @@ internal fun NavGraphBuilder.addSettings(navController: NavHostController, activ
         transitions = RouteTransitionSpec.Settings
     ) {
         ProtonInvertedTheme {
+            val settingsViewModel: SettingsViewModel = hiltViewModel()
             MainSettingsScreen(
+                settingsViewModel = settingsViewModel,
                 actions = MainSettingsScreen.Actions(
                     onAccountClick = {
                         navController.navigate(Destination.Screen.AccountSettings.route)
@@ -349,6 +353,9 @@ internal fun NavGraphBuilder.addSettings(navController: NavHostController, activ
                         navController.navigate(
                             Destination.Dialog.MonthlyToYearlyUpsell(UpsellEntryPoint.SETTINGS_UPSELL)
                         )
+                    },
+                    onBackgroundSyncIntervalSelected = { interval ->
+                        settingsViewModel.onBackgroundSyncIntervalSelected(interval)
                     }
                 )
             )
