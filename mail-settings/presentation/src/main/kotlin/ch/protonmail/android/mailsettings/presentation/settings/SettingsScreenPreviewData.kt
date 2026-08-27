@@ -57,6 +57,7 @@ object SettingsScreenPreviewData {
         onContentSearchSettingsClick = {},
         onConnectGmailClick = {},
         onPlusToUnlimitedUpsellClick = {},
-        onMonthlyToYearlyUpsellClick = {}
+        onMonthlyToYearlyUpsellClick = {},
+        onBackgroundSyncIntervalSelected = {},
     )
 }
