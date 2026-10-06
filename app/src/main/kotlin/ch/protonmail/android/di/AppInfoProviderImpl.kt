@@ -31,6 +31,8 @@ class AppInfoProviderImpl @Inject constructor(
     override fun getAppInfo(): AppInfo = AppInfo(
         packageName = BuildConfig.APPLICATION_ID,
         identifier = BuildConfig.APPLICATION_ID,
-        version = getAppVersion()
+        // Telemetry goes to Proton's events API: report upstream's version,
+        // never the fork's -hN stamp (Proton API error 2064 breaks sync).
+        version = BuildConfig.UPSTREAM_VERSION_NAME + getAppVersion.installSourceSuffix
     )
 }

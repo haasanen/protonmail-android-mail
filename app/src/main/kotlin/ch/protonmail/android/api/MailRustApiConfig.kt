@@ -39,7 +39,7 @@ class MailRustApiConfig @Inject constructor(
     override val product: String
         get() = "mail"
     override val appVersion: String
-        get() = getAppVersion()
+        get() = BuildConfig.UPSTREAM_VERSION_NAME + getAppVersion.installSourceSuffix
     override val userAgent: String
         get() = buildUserAgent()
     override val proxy: String?
