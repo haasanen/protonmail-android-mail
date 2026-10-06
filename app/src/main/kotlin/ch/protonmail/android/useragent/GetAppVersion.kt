@@ -54,4 +54,5 @@ class GetAppVersion @Inject constructor(
         const val PLAY_STORE_PACKAGE = "com.android.vending"
         const val APK_SUFFIX = "+apk"
     }
+
 }

@@ -14,6 +14,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with Proton Mail. If not, see <https://www.gnu.org/licenses/>.
+
  */
 
 package ch.protonmail.android.useragent
@@ -107,4 +108,5 @@ class GetAppVersionTest {
 
     private fun buildGetAppVersion(versionName: String = "7.12.0", flavor: String) =
         GetAppVersion(AppBuildInfo(versionName = versionName, flavor = flavor), getInstallerPackageName)
+
 }

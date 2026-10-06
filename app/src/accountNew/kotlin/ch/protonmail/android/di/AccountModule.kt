@@ -31,7 +31,8 @@ object AccountModule {
     @Provides
     @Singleton
     @ClientVersionName
-    fun provideVersionName(getAppVersion: GetAppVersion): String = getAppVersion()
+    @Suppress("FunctionOnlyReturningConstant")
+    fun provideVersionName(): String = BuildConfig.UPSTREAM_VERSION_NAME
 
     @Provides
     @Singleton
