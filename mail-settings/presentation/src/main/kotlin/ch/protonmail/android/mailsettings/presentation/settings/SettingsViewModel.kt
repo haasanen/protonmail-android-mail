@@ -97,7 +97,6 @@ class SettingsViewModel @Inject constructor(
             updateBackgroundSyncInterval(interval)
         }
     }
-}
 
     // Coming back from the Gmail connection page resumes the screen, but is not a new settings view (as on iOS).
     private var isReturningFromGmailConnection = false
