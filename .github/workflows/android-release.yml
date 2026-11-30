@@ -110,7 +110,7 @@ jobs:
         # testOptions.execution=ANDROIDX_TEST_ORCHESTRATOR governs
         # instrumentation tests only — it does not gate local JVM tests.
         run: |
-          ./gradlew :app:testProdDebugUnitTest --stacktrace
+          ./gradlew :app:testDevDebugUnitTest --stacktrace
         timeout-minutes: 45
 
       - name: Restore release signing key from repository secrets
